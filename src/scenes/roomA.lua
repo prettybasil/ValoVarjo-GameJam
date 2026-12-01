@@ -29,7 +29,7 @@ end
 -- UI: --
 
 --vaihdetaan taustan väri jotta scenen vaihtumisen erottaa
-display.setDefault( "background", 1, 0, 0 )
+display.setDefault( "background", 0.5, 0, 0 )
 
 local roomName = display.newText({
     text = "Room A",

@@ -1,4 +1,4 @@
 display.setStatusBar( display.HiddenStatusBar )
 
 local composer = require("composer")
-composer.gotoScene( "scenes.roomA" )
+composer.gotoScene( "scenes.roomD" )
