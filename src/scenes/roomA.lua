@@ -2,8 +2,8 @@ local composer = require("composer")
 
 local scene = composer.newScene()
 
---------
----- Scene Event -funktiot: ----
+--------------------------------
+-- Scene Event -funktiot: --
 
 function scene:create( event )
     local sceneGroup = self.view
@@ -12,12 +12,10 @@ end
 
 function scene:show( event )
     local sceneGroup = self.view
-    --vaihdetaan taustan väri jotta scenen vaihtumisen erottaa
-    display.setDefault( "background", 1, 0, 0 )
 end
 
---------
----- Funktiot: ----
+--------------------------------
+-- Funktiot: --
 
 local function leftTouch(event)
     print( "Left Door" )
@@ -27,8 +25,11 @@ local function rightTouch(event)
     print( "Right Door" )
 end
 
---------
----- UI: ----
+--------------------------------
+-- UI: --
+
+--vaihdetaan taustan väri jotta scenen vaihtumisen erottaa
+display.setDefault( "background", 1, 0, 0 )
 
 local roomName = display.newText({
     text = "Room A",
@@ -43,11 +44,12 @@ leftDoor:addEventListener( "touch", leftTouch )
 local rightDoor = display.newRect( 840, 480, 64, 128 )
 rightDoor:addEventListener( "touch", rightTouch )
 
---------
+--------------------------------
+-- Scene Event Listenerit: --
 
 scene:addEventListener( "create", scene )
 scene:addEventListener( "show", scene )
 
---------
+--------------------------------
 
 return scene
