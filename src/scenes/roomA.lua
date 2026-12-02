@@ -5,6 +5,12 @@ local scene = composer.newScene()
 --------------------------------
 -- Scene Event -funktiot: --
 
+--tehty solar2D dokumentaation composer -pohjan mukaan
+--kannattaa verrata siihen niin ymmärtää tätä sotkua ehkä paremmin
+
+--näiden sisälle pitäis saada kaikki graffat ja napit,
+--että ne tulee ja menee toimivasti kun sceneä vaihtaa
+
 function scene:create( event )
     local sceneGroup = self.view
 
@@ -27,6 +33,7 @@ end
 --------------------------------
 -- Funktiot: --
 
+
 local function leftTouch(event)
     print( "Left Door" )
 end
@@ -42,8 +49,10 @@ end
 
 --vaihdetaan taustan väri jotta scenen vaihtumisen erottaa
 display.setDefault( "background", 0.5, 0, 0 )
+--voidaan hävittää siinä vaiheessa kun on joku
+--placeholder kuva scenen taustana
 
-
+--luodaan vasen ja oikea ovi ja tehdään niistä napit
 local leftDoor = display.newRect( 120, 480, 64, 128 )
 leftDoor:setFillColor(1, 0.5, 0)
 leftDoor:addEventListener( "touch", leftTouch )
@@ -51,6 +60,8 @@ leftDoor:addEventListener( "touch", leftTouch )
 local rightDoor = display.newRect( 840, 480, 64, 128 )
 rightDoor:setFillColor(1, 0.5, 0)
 rightDoor:addEventListener( "touch", rightTouch )
+--nämä täytyisi saada scene event funktioiden sisälle,
+--että napit häviää kohtauksen vaihtuessa
 
 --------------------------------
 -- Scene Event Listenerit: --
