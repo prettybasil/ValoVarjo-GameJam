@@ -26,6 +26,10 @@ local function rightTouch(event)
     --print( event.phase )
 end
 
+  local function simpleTask()
+    print( "task D done, YAY!" )
+end
+
 --------------------------------
 --------------------------------
 
@@ -49,10 +53,13 @@ function scene:create( event )
     local roomName = display.newText({
         text = "Room D",
         x = 480,
-        y = 320,
+        y = 60,
         fontSize = 44
     })
     sceneGroup:insert(roomName)
+
+    local taskButton = display.newCircle( sceneGroup, 480, 320, 100 )
+    taskButton:addEventListener( "touch", simpleTask )
 end
 
 function scene:show( event )

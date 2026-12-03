@@ -27,7 +27,7 @@ local function rightTouch(event)
 end
 
 local function simpleTask()
-    print( "task done, YAY!" )
+    print( "task A done, YAY!" )
 end
 
 --------------------------------
