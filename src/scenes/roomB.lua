@@ -39,6 +39,7 @@ local roomName = display.newText({
 })
 
 local leftDoor = display.newRect( 120, 480, 64, 128 )
+leftDoor.alpha = 0.5
 leftDoor:addEventListener( "touch", leftTouch )
 
 local rightDoor = display.newRect( 840, 480, 64, 128 )
