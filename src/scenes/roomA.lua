@@ -5,6 +5,17 @@ local scene = composer.newScene()
 --------------------------------
 --------------------------------
 
+-- Muuttujat:
+
+-- taskien muuttujat täytyy todnäk kaikki julistaa täällä ensin,
+-- muuten funktioiden scope ei riitä
+
+local taskAButton
+local taskADone = false
+
+--------------------------------
+--------------------------------
+
 -- Funktiot: --
 
 -- ennen Scene event -funktioita, jotta niiden sisäiset assetit
@@ -26,8 +37,19 @@ local function rightTouch(event)
     --print( event.phase )
 end
 
-local function simpleTask()
-    print( "task A done, YAY!" )
+local function taskAReset()
+    --print( "reset" )
+    taskADone = false
+    taskAButton.alpha = 1
+end
+
+local function simpleTaskA()
+    if not taskADone then
+        print( "task A done, YAY!" )
+        taskAButton.alpha = 0.5
+        taskADone = true
+        timer.performWithDelay( 5000, taskAReset )
+    end
 end
 
 --------------------------------
@@ -37,6 +59,7 @@ end
 
 -- kaikki graafiset elemmentit pitää luoda täällä, jotta ne
 -- poistuu kohtauksen mukana
+-- Muista lisätä kaikkiin assetteihin parentiksi sceneGroup!!
 
 function scene:create( event )
     local sceneGroup = self.view
@@ -58,8 +81,8 @@ function scene:create( event )
     })
     sceneGroup:insert(roomName)
 
-    local taskButton = display.newCircle( sceneGroup, 480, 320, 100 )
-    taskButton:addEventListener( "touch", simpleTask )
+    taskAButton = display.newCircle( sceneGroup, 480, 320, 100 )
+    taskAButton:addEventListener( "touch", simpleTaskA )
 end
 
 function scene:show( event )
