@@ -1,6 +1,6 @@
 local composer = require("composer")
-
 local scene = composer.newScene()
+math.randomseed(os.time())
 
 --------------------------------
 --------------------------------
@@ -68,6 +68,7 @@ end
 local function taskAReset()
     --print( "reset" )
     taskADone = false
+    darkness.alpha = 0.9
     taskAButton.alpha = 1
     timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
 end
@@ -76,8 +77,10 @@ end
 local function simpleTaskA()
     if not taskADone then
         print( "task A done, YAY!" )
+        darkness.alpha = 0
         taskAButton.alpha = 0.5
         taskADone = true
+
         timer.cancel( "gameOver" )
         countDownTimer.alpha = 0
         secondsLeft = 10
@@ -97,13 +100,24 @@ end
 function scene:create( event )
     local sceneGroup = self.view
 
-    local leftDoor = display.newRect( 120, 480, 64, 128 )
+    local backgroundA = display.newImageRect(
+        sceneGroup,
+        "assets/images/backgrounds/roomABackground.jpg",
+        display.actualContentWidth,
+        display.actualContentHeight
+    )
+    backgroundA.anchorX = 0
+    backgroundA.anchorY = 0
+
+    local leftDoor = display.newRect( 115, 220, 60, 100 )
     leftDoor:addEventListener( "touch", leftTouch )
     sceneGroup:insert(leftDoor)
+    leftDoor.alpha = 0.5
 
-    local rightDoor = display.newRect( 840, 480, 64, 128 )
+    local rightDoor = display.newRect( 845, 270, 60, 100 )
     rightDoor:addEventListener( "touch", rightTouch )
     sceneGroup:insert(rightDoor)
+    rightDoor.alpha = 0.5
 
     --luo huoneen nimitekstin
     local roomName = display.newText({
@@ -114,7 +128,7 @@ function scene:create( event )
     })
     sceneGroup:insert(roomName)
 
-    taskAButton = display.newCircle( sceneGroup, 480, 320, 100 )
+    taskAButton = display.newCircle( sceneGroup, 480, 320, 32 )
     taskAButton:addEventListener( "touch", simpleTaskA )
 
     darkness = display.newRect(
@@ -146,6 +160,8 @@ function scene:show( event )
     local sceneGroup = self.view
 
     display.setDefault( "background", 0.5, 0, 0 )
+    taskAButton.x = math.random(140, 820)
+    taskAButton.y = math.random(50, 590)
 
     print( "Scene A" )
 end
