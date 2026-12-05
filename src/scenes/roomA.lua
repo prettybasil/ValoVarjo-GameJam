@@ -14,7 +14,7 @@ local taskAButton
 local countDownTimer
 
 local taskADone = false
-local secondsLeft = 10
+local secondsLeft = 60
 
 --------------------------------
 --------------------------------
@@ -47,12 +47,11 @@ local function gameOverTimer()
     if not taskADone then
         if secondsLeft == 0 then
             print( "Game Over!" )
-            countDownTimer.text = "Game Over!"
         else
             secondsLeft = secondsLeft -1
         end
     else
-        secondsLeft = 10
+        secondsLeft = 60
     end
 end
 
@@ -63,7 +62,7 @@ local function taskAReset()
     --print( "reset" )
     taskADone = false
     taskAButton.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
+    timer.performWithDelay( 1000, gameOverTimer, 61, "gameOver" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -74,7 +73,7 @@ local function simpleTaskA()
         taskADone = true
         timer.cancel( "gameOver" )
         countDownTimer.alpha = 0
-        secondsLeft = 10
+        secondsLeft = 60
         timer.performWithDelay( 5000, taskAReset )
     end
 end
