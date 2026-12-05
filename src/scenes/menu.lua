@@ -47,6 +47,7 @@ function scene:create( event )
         y = 250,
         fontSize = 44
     })
+    startGameText:setFillColor(0,0,0)
     sceneGroup:insert(startGameText)
 
 
@@ -56,6 +57,7 @@ function scene:create( event )
         y = 500,
         fontSize = 44
     })
+    quitGametext:setFillColor(0,0,0)
     sceneGroup:insert(quitGametext)
     
 end   
