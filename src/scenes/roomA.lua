@@ -12,14 +12,10 @@ local scene = composer.newScene()
 
 local taskAButton
 local countDownTimer
+local darkness
 
 local taskADone = false
 local secondsLeft = 10
-
-local flashLight = {
-    maskX,
-    maskY,
-}
 
 --------------------------------
 --------------------------------
@@ -30,8 +26,8 @@ local flashLight = {
 -- on funktioille näkyvissä
 
 local function mouseEvent(event)
-    flashLight.x = event.x
-    flashLight.y = event.y
+    darkness.maskX = event.x - 480
+    darkness.maskY = event.y - 320
 end
 
 local function leftTouch(event)
@@ -121,8 +117,9 @@ function scene:create( event )
     taskAButton = display.newCircle( sceneGroup, 480, 320, 100 )
     taskAButton:addEventListener( "touch", simpleTaskA )
 
-    local darkness = display.newRect(
-        sceneGroup, display.contentCenterX,
+    darkness = display.newRect(
+        sceneGroup,
+        display.contentCenterX,
         display.contentCenterY,
         display.actualContentWidth,
         display.actualContentHeight
@@ -132,8 +129,6 @@ function scene:create( event )
 
     local flashLightMask = graphics.newMask( "assets/images/mask/darknessMask.png")
     darkness:setMask(flashLightMask)
-    flashLightMask.x = flashLight.x
-    flashLightMask.y = flashLight.y
     darkness.maskScaleX = 4
     darkness.maskScaleY = 4
 
