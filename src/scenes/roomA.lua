@@ -16,7 +16,10 @@ local countDownTimer
 local taskADone = false
 local secondsLeft = 10
 
-local flashLight
+local flashLight = {
+    maskX,
+    maskY,
+}
 
 --------------------------------
 --------------------------------
@@ -25,6 +28,11 @@ local flashLight
 
 -- ennen Scene event -funktioita, jotta niiden sisäiset assetit
 -- on funktioille näkyvissä
+
+local function mouseEvent(event)
+    flashLight.x = event.x
+    flashLight.y = event.y
+end
 
 local function leftTouch(event)
     --print( "Left Door" )
@@ -122,8 +130,10 @@ function scene:create( event )
     darkness:setFillColor(0,0,0)
     darkness.alpha = 0.9
 
-    flashLight = graphics.newMask( "assets/images/mask/darknessMask.png")
-    darkness:setMask(flashLight)
+    local flashLightMask = graphics.newMask( "assets/images/mask/darknessMask.png")
+    darkness:setMask(flashLightMask)
+    flashLightMask.x = flashLight.x
+    flashLightMask.y = flashLight.y
     darkness.maskScaleX = 4
     darkness.maskScaleY = 4
 
@@ -152,6 +162,13 @@ end
 
 scene:addEventListener( "create", scene )
 scene:addEventListener( "show", scene )
+
+--------------------------------
+--------------------------------
+
+-- Runtime Listenerit: --
+
+Runtime:addEventListener("mouse", mouseEvent)
 
 --------------------------------
 --------------------------------
