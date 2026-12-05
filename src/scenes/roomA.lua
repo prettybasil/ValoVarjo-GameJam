@@ -11,7 +11,10 @@ local scene = composer.newScene()
 -- muuten funktioiden scope ei riitä
 
 local taskAButton
+local countDownTimer
+
 local taskADone = false
+local secondsLeft = 10
 
 --------------------------------
 --------------------------------
@@ -37,17 +40,41 @@ local function rightTouch(event)
     --print( event.phase )
 end
 
+local function gameOverTimer()
+    print( secondsLeft )
+    countDownTimer.alpha = 1
+    countDownTimer.text = secondsLeft
+    if not taskADone then
+        if secondsLeft == 0 then
+            print( "Game Over!" )
+            countDownTimer.text = "Game Over!"
+        else
+            secondsLeft = secondsLeft -1
+        end
+    else
+        secondsLeft = 10
+    end
+end
+
+
+--ajastimen aktivoima funktio, joka nollaa taskin suorittamisen
+--(ennen taskia jotta sen timerin scope yltää)
 local function taskAReset()
     --print( "reset" )
     taskADone = false
     taskAButton.alpha = 1
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
 end
 
+-- taskin suorittamista kuvaava esimerkkifunktio
 local function simpleTaskA()
     if not taskADone then
         print( "task A done, YAY!" )
         taskAButton.alpha = 0.5
         taskADone = true
+        timer.cancel( "gameOver" )
+        countDownTimer.alpha = 0
+        secondsLeft = 10
         timer.performWithDelay( 5000, taskAReset )
     end
 end
@@ -83,6 +110,14 @@ function scene:create( event )
 
     taskAButton = display.newCircle( sceneGroup, 480, 320, 100 )
     taskAButton:addEventListener( "touch", simpleTaskA )
+
+    countDownTimer = display.newText( {
+        text = secondsLeft,
+        x = 480,
+        y = 500,
+        fontSize = 52,
+    } )
+    countDownTimer.alpha = 0
 end
 
 function scene:show( event )
