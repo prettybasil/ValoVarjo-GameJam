@@ -116,6 +116,7 @@ function scene:create( event )
         x = 480,
         y = 500,
         fontSize = 52,
+        parent = sceneGroup
     } )
     countDownTimer.alpha = 0
 end
