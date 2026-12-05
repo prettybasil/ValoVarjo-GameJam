@@ -1,6 +1,6 @@
 local composer = require("composer")
-
 local scene = composer.newScene()
+math.randomseed(os.time())
 
 --------------------------------
 --------------------------------
@@ -12,6 +12,7 @@ local scene = composer.newScene()
 
 local taskAButton
 local countDownTimer
+local darkness
 
 local taskADone = false
 local secondsLeft = 60
@@ -23,6 +24,11 @@ local secondsLeft = 60
 
 -- ennen Scene event -funktioita, jotta niiden sisäiset assetit
 -- on funktioille näkyvissä
+
+local function mouseEvent(event)
+    darkness.maskX = event.x - 480
+    darkness.maskY = event.y - 320
+end
 
 local function leftTouch(event)
     --print( "Left Door" )
@@ -61,6 +67,7 @@ end
 local function taskAReset()
     --print( "reset" )
     taskADone = false
+    darkness.alpha = 0.9
     taskAButton.alpha = 1
     timer.performWithDelay( 1000, gameOverTimer, 61, "gameOver" )
 end
@@ -69,8 +76,10 @@ end
 local function simpleTaskA()
     if not taskADone then
         print( "task A done, YAY!" )
+        darkness.alpha = 0
         taskAButton.alpha = 0.5
         taskADone = true
+
         timer.cancel( "gameOver" )
         countDownTimer.alpha = 0
         secondsLeft = 60
@@ -90,13 +99,24 @@ end
 function scene:create( event )
     local sceneGroup = self.view
 
-    local leftDoor = display.newRect( 120, 480, 64, 128 )
+    local backgroundA = display.newImageRect(
+        sceneGroup,
+        "assets/images/backgrounds/roomABackground.jpg",
+        display.actualContentWidth,
+        display.actualContentHeight
+    )
+    backgroundA.anchorX = 0
+    backgroundA.anchorY = 0
+
+    local leftDoor = display.newRect( 115, 220, 60, 100 )
     leftDoor:addEventListener( "touch", leftTouch )
     sceneGroup:insert(leftDoor)
+    leftDoor.alpha = 0.5
 
-    local rightDoor = display.newRect( 840, 480, 64, 128 )
+    local rightDoor = display.newRect( 845, 270, 60, 100 )
     rightDoor:addEventListener( "touch", rightTouch )
     sceneGroup:insert(rightDoor)
+    rightDoor.alpha = 0.5
 
     --luo huoneen nimitekstin
     local roomName = display.newText({
@@ -107,8 +127,23 @@ function scene:create( event )
     })
     sceneGroup:insert(roomName)
 
-    taskAButton = display.newCircle( sceneGroup, 480, 320, 100 )
+    taskAButton = display.newCircle( sceneGroup, 480, 320, 32 )
     taskAButton:addEventListener( "touch", simpleTaskA )
+
+    darkness = display.newRect(
+        sceneGroup,
+        display.contentCenterX,
+        display.contentCenterY,
+        display.actualContentWidth,
+        display.actualContentHeight
+    )
+    darkness:setFillColor(0,0,0)
+    darkness.alpha = 0.9
+
+    local flashLightMask = graphics.newMask( "assets/images/mask/darknessMask.png")
+    darkness:setMask(flashLightMask)
+    darkness.maskScaleX = 4
+    darkness.maskScaleY = 4
 
     countDownTimer = display.newText( {
         text = secondsLeft,
@@ -124,6 +159,8 @@ function scene:show( event )
     local sceneGroup = self.view
 
     display.setDefault( "background", 0.5, 0, 0 )
+    taskAButton.x = math.random(140, 820)
+    taskAButton.y = math.random(50, 590)
 
     print( "Scene A" )
 end
@@ -135,6 +172,13 @@ end
 
 scene:addEventListener( "create", scene )
 scene:addEventListener( "show", scene )
+
+--------------------------------
+--------------------------------
+
+-- Runtime Listenerit: --
+
+Runtime:addEventListener("mouse", mouseEvent)
 
 --------------------------------
 --------------------------------
