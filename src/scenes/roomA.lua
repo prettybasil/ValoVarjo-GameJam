@@ -69,7 +69,7 @@ local function taskAReset()
     taskADone = false
     darkness.alpha = 0.9
     taskAButton.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 61, "gameOver" )
+    timer.performWithDelay( 1000, gameOverTimer, 61, "gameOverA" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -80,7 +80,7 @@ local function simpleTaskA()
         taskAButton.alpha = 0.5
         taskADone = true
 
-        timer.cancel( "gameOver" )
+        timer.cancel( "gameOverA" )
         countDownTimer.alpha = 0
         secondsLeft = 60
         timer.performWithDelay( 5000, taskAReset )

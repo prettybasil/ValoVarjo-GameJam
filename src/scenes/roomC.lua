@@ -63,7 +63,7 @@ local function taskCReset()
     --print( "reset" )
     taskCDone = false
     taskCButton.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverC" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -72,7 +72,7 @@ local function simpleTaskC()
         print( "task C done, YAY!" )
         taskCButton.alpha = 0.5
         taskCDone = true
-        timer.cancel( "gameOver" )
+        timer.cancel( "gameOverC" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskCReset )
