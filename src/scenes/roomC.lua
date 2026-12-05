@@ -102,13 +102,15 @@ function scene:create( event )
     backgroundDark.anchorX = 0
     backgroundDark.anchorY = 0
 
-    local leftDoor = display.newRect( 120, 480, 64, 128 )
+    local leftDoor = display.newRect( 88, 376, 96, 200 )
     leftDoor:addEventListener( "touch", leftTouch )
     sceneGroup:insert(leftDoor)
+    leftDoor.alpha = 0.1
 
-    local rightDoor = display.newRect( 840, 480, 64, 128 )
+    local rightDoor = display.newRect( 872, 376, 96, 200 )
     rightDoor:addEventListener( "touch", rightTouch )
     sceneGroup:insert(rightDoor)
+    rightDoor.alpha = 0.1
 
     --luo huoneen nimitekstin
     local roomName = display.newText({
@@ -147,6 +149,13 @@ end
 
 scene:addEventListener( "create", scene )
 scene:addEventListener( "show", scene )
+
+--------------------------------
+--------------------------------
+
+-- Runtime Listenerit: --
+
+
 
 --------------------------------
 --------------------------------
