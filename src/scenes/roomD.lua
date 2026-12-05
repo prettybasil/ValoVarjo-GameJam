@@ -63,7 +63,7 @@ local function taskDReset()
     --print( "reset" )
     taskDDone = false
     taskDButton.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverD" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -72,7 +72,7 @@ local function simpleTaskD()
         print( "task D done, YAY!" )
         taskDButton.alpha = 0.5
         taskDDone = true
-        timer.cancel( "gameOver" )
+        timer.cancel( "gameOverD" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskDReset )
