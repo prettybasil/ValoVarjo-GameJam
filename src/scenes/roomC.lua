@@ -12,6 +12,7 @@ local scene = composer.newScene()
 
 local taskCButton
 local countDownTimer
+local backgroundDark
 
 local taskCDone = false
 local secondsLeft = 10
@@ -63,6 +64,7 @@ local function taskCReset()
     --print( "reset" )
     taskCDone = false
     taskCButton.alpha = 1
+    backgroundDark.alpha = 1
     timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
 end
 
@@ -71,6 +73,8 @@ local function simpleTaskC()
     if not taskCDone then
         print( "task C done, YAY!" )
         taskCButton.alpha = 0.5
+        backgroundDark.alpha = 0
+
         taskCDone = true
         timer.cancel( "gameOver" )
         countDownTimer.alpha = 0
@@ -90,6 +94,13 @@ end
 
 function scene:create( event )
     local sceneGroup = self.view
+
+    local backgroundC = display.newImage( sceneGroup, "assets/images/backgrounds/pixelartHallway.gif" )
+    backgroundC.anchorX = 0
+    backgroundC.anchorY = 0
+    backgroundDark = display.newImage( sceneGroup, "assets/images/backgrounds/roomCDark.png")
+    backgroundDark.anchorX = 0
+    backgroundDark.anchorY = 0
 
     local leftDoor = display.newRect( 120, 480, 64, 128 )
     leftDoor:addEventListener( "touch", leftTouch )
