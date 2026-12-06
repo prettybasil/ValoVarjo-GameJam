@@ -9,6 +9,7 @@ local musicPlayer = require("musicPlayer")
 
 local startButton
 local quitButton
+local startGameText
 
 --------------------------------
 --------------------------------
@@ -35,8 +36,8 @@ end
 
 local function gameOverMusic()
     musicPlayer.gameOver()
-    startButton.alpha = 1
-    quitButton.alpha = 1
+    startButton.alpha = 0.5
+    startGameText.alpha = 1
 end
 --------------------------------
 --------------------------------
@@ -44,51 +45,29 @@ end
 function scene:create( event )
     local sceneGroup = self.view
 
-    startButton = display.newRect( 480, 250, 200, 100 )
+    local backgroundEnd = display.newImage( sceneGroup, "assets/images/backgrounds/GameOverScreen.PNG" )
+    backgroundEnd.anchorX = 0
+    backgroundEnd.anchorY = 0
+
+    startButton = display.newRect( 480, 450, 260, 100 )
     startButton.alpha = 0
     startButton:addEventListener( "touch", leftTouch )
     sceneGroup:insert(startButton)
 
-    quitButton = display.newRect( 480, 500, 200, 100 )
-    quitButton.alpha = 0
-    quitButton:addEventListener( "touch", rightTouch )
-    sceneGroup:insert(quitButton)
-
-    --luo huoneen nimitekstin
-    local Menutext = display.newText({
-        text = "GameOver!!!",
+  startGameText = display.newText({
+        text = "Back to Menu",
         x = 480,
-        y = 60,
-        fontSize = 44
-    })
-    
-    sceneGroup:insert(Menutext)
-
-  local startGameText = display.newText({
-        text = "PlayAgain",
-        x = 480,
-        y = 250,
+        y = 450,
         fontSize = 44
     })
     sceneGroup:insert(startGameText)
     startGameText:setFillColor(0,0,0)
+    startGameText.alpha = 0
 
-
-    local quitGametext = display.newText({
-        text = "QuitGame",
-        x = 480,
-        y = 500,
-        fontSize = 44
-    })
-    sceneGroup:insert(quitGametext)
-    quitGametext:setFillColor(0,0,0)
-    
-end   
+end  
 
 function scene:show( event )
     local sceneGroup = self.view
-
-    display.setDefault( "background", 0.1, 0, 0 )
     
     print( "GameEnd" )
 end
