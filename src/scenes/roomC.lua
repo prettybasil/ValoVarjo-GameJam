@@ -5,6 +5,7 @@ local scene = composer.newScene()
 local physics = require("physics")
 --physics.setDrawMode( "hybrid" )
 local musicPlayer = require("musicPlayer")
+local monsterManager = require("monsterManager")
 --------------------------------
 --------------------------------
 

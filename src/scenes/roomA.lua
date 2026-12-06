@@ -187,6 +187,5 @@ Runtime:addEventListener("mouse", mouseEvent)
 
 --------------------------------
 --------------------------------
-musicPlayer.musicStart()
 
 return scene

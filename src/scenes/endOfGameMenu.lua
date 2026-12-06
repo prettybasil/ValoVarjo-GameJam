@@ -17,6 +17,7 @@ local startGameText
 local function leftTouch(event)
     --print( "Left Door" )
     if event.phase == "began" then
+        musicPlayer.musicStop()
         composer.gotoScene( "scenes.menu" )
     end
     --print( event.phase )
@@ -82,6 +83,6 @@ scene:addEventListener( "show", scene )
 --------------------------------
 
 timer.performWithDelay( 1000, gameOverScream )
-timer.performWithDelay( 2500, gameOverMusic )
+timer.performWithDelay( 3000, gameOverMusic )
 
 return scene

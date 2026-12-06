@@ -1,6 +1,7 @@
 local composer = require("composer")
 
 local scene = composer.newScene()
+local musicPlayer = require("musicPlayer")
 
 
 
@@ -8,6 +9,7 @@ local function leftTouch(event)
     --print( "Left Door" )
     if event.phase == "began" then
         composer.gotoScene( "scenes.roomA" )
+        musicPlayer.musicStart()
     end
     --print( event.phase )
 end

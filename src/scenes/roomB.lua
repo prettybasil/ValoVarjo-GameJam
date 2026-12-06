@@ -1,6 +1,8 @@
 local composer = require("composer")
 
 local scene = composer.newScene()
+local musicPlayer = require("musicPlayer")
+local monsterManager = require("monsterManager")
 
 --------------------------------
 --------------------------------
@@ -86,7 +88,7 @@ local function taskBReset()
     redBottle.alpha = 1
     yellowBottle.alpha = 1
     backgroundCDark.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 61, "gameOverA" )
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverA" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -99,7 +101,7 @@ local function simpleTaskB()
 
        
         countDownTimer.alpha = 0
-        secondsLeft = 60
+        secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
     end
 end
@@ -112,7 +114,7 @@ local function simpleTaskB1()
         taskBDone = true
 
         countDownTimer.alpha = 0
-        secondsLeft = 60
+        secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
     end
 end
@@ -125,7 +127,7 @@ local function simpleTaskB2()
 
         
         countDownTimer.alpha = 0
-        secondsLeft = 60
+        secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
     end
 end
@@ -139,7 +141,7 @@ local function simpleTaskB3()
 
         
         countDownTimer.alpha = 0
-        secondsLeft = 60
+        secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
     end
 end
