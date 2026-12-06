@@ -48,7 +48,7 @@ end
 local function rightTouch(event)
     --print( "Right Door" )
     if event.phase == "began" then
-        composer.gotoScene( "scenes.roomD" )
+        composer.gotoScene( "scenes.roomA" )
     end
     --print( event.phase )
 end
@@ -61,6 +61,7 @@ local function gameOverTimer()
         if secondsLeft == 0 then
             print( "Game Over!" )
             musicPlayer.musicStop()
+            monsterManager.gameOver(3)
             composer.gotoScene( "scenes.endOfGameMenu")
         else
             secondsLeft = secondsLeft -1

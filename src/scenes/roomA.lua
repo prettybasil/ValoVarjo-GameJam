@@ -3,6 +3,7 @@ local scene = composer.newScene()
 math.randomseed(os.time())
 
 local musicPlayer = require("musicPlayer")
+local monsterManager = require("monsterManager")
 --------------------------------
 --------------------------------
 
@@ -34,7 +35,7 @@ end
 local function leftTouch(event)
     --print( "Left Door" )
     if event.phase == "began" then
-        composer.gotoScene( "scenes.roomD" )
+        composer.gotoScene( "scenes.roomC" )
     end
     --print( event.phase )
 end
@@ -55,6 +56,7 @@ local function gameOverTimer()
         if secondsLeft == 0 then
             print( "Game Over!" )
             musicPlayer.musicStop()
+            monsterManager.gameOver(1)
             composer.gotoScene( "scenes.endOfGameMenu")
         else
             secondsLeft = secondsLeft -1

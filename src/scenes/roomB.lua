@@ -22,6 +22,8 @@ local greenbottle
 local taskBDone = false
 local secondsLeft = 10
 
+local backgroundCDark
+
 
 
 local instructionsList = {"Pick green", "Pick blue", "Pick red","Pick yellow"}
@@ -62,6 +64,9 @@ local function gameOverTimer()
         if secondsLeft == 0 then
             print( "Game Over!" )
             countDownTimer.text = "Game Over!"
+            musicPlayer.musicStop()
+            monsterManager.gameOver(2)
+            composer.gotoScene( "scenes.endOfGameMenu")
         else
             secondsLeft = secondsLeft -1
         end
@@ -80,6 +85,7 @@ local function taskBReset()
     blueBottle.alpha = 1
     redBottle.alpha = 1
     yellowBottle.alpha = 1
+    backgroundCDark.alpha = 1
     timer.performWithDelay( 1000, gameOverTimer, 61, "gameOverA" )
 end
 
@@ -88,6 +94,7 @@ local function simpleTaskB()
     if not taskBDone and randomNumber == 2 then
         print( "task A done, YAY!" )
         blueBottle.alpha =0.5
+        backgroundCDark.alpha = 0
         taskBDone = true
 
        
@@ -101,6 +108,7 @@ local function simpleTaskB1()
     if not taskBDone and randomNumber == 1  then 
         print( "task A done, YAY!" )
         greenbottle.alpha = 0.5
+        backgroundCDark.alpha = 0
         taskBDone = true
 
         countDownTimer.alpha = 0
@@ -112,6 +120,7 @@ end
 local function simpleTaskB2()
     if not taskBDone and randomNumber == 3 then
         redBottle.alpha = 0.5
+        backgroundCDark.alpha = 0
         taskBDone = true
 
         
@@ -125,6 +134,7 @@ local function simpleTaskB3()
     if not taskBDone and randomNumber == 4  then
         print( "task A done, YAY!" )
         yellowBottle.alpha = 0.5
+        backgroundCDark.alpha = 0
         taskBDone = true
 
         
@@ -145,12 +155,22 @@ end
 
 function scene:create( event )
      sceneGroup = self.view
+     local backgroundC = display.newImage( sceneGroup, "assets/images/backgrounds/AlchemistRoom_Light_FINAL.PNG" )
+    backgroundC.anchorX = 0
+    backgroundC.anchorY = 0
+    backgroundCDark = display.newImage( sceneGroup, "assets/images/backgrounds/AlchemistRoom_Dark_FINAL.PNG")
+    backgroundCDark.anchorX = 0
+    backgroundCDark.anchorY = 0
 
-    local leftDoor = display.newRect( -30, 480, 64, 128 )
+    local leftDoor = display.newRect( 55, 280, 120, 300 )
+    leftDoor.alpha = 0.1
+    leftDoor.rotation = -3
     leftDoor:addEventListener( "touch", leftTouch )
     sceneGroup:insert(leftDoor)
 
-    local rightDoor = display.newRect( 1000, 480, 64, 128 )
+    local rightDoor = display.newRect( 905, 280, 120, 300 )
+    rightDoor.alpha = 0.1
+    rightDoor.rotation = 3
     rightDoor:addEventListener( "touch", rightTouch )
     sceneGroup:insert(rightDoor)
 
