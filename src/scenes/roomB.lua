@@ -65,6 +65,7 @@ local function gameOverTimer()
     if not taskBDone then
         if secondsLeft == 0 then
             print( "Game Over!" )
+            timer.cancelAll()
             countDownTimer.text = "Game Over!"
             musicPlayer.musicStop()
             monsterManager.gameOver(2)
