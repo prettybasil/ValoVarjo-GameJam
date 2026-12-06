@@ -2,7 +2,7 @@ local composer = require("composer")
 
 local scene = composer.newScene()
 
-local musicPlayer = require("musicPlayer")
+local musicPlayer = require("scripts.musicPlayer")
 
 --------------------------------
 --------------------------------

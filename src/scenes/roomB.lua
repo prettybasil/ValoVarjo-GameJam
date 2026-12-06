@@ -1,8 +1,8 @@
 local composer = require("composer")
 
 local scene = composer.newScene()
-local musicPlayer = require("musicPlayer")
-local monsterManager = require("monsterManager")
+local musicPlayer = require("scripts.musicPlayer")
+local monsterManager = require("scripts.monsterManager")
 
 --------------------------------
 --------------------------------

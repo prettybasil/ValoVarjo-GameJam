@@ -2,8 +2,8 @@ local composer = require("composer")
 local scene = composer.newScene()
 math.randomseed(os.time())
 
-local musicPlayer = require("musicPlayer")
-local monsterManager = require("monsterManager")
+local musicPlayer = require("scripts.musicPlayer")
+local monsterManager = require("scripts.monsterManager")
 --------------------------------
 --------------------------------
 
