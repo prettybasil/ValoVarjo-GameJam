@@ -15,7 +15,7 @@ end
 local function rightTouch(event)
     --print( "Right Door" )
     if event.phase == "began" then
-        composer.gotoScene( "scenes.roomB" )
+        os.exit()
     end
     --print( event.phase )
 end
