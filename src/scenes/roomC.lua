@@ -186,7 +186,7 @@ end
 function scene:hide( event )
     local sceneGroup = self.view
 
-    physics.stop()
+    physics.pause()
 end
 
 --------------------------------
