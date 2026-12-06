@@ -3,7 +3,8 @@ local composer = require("composer")
 local scene = composer.newScene()
 
 local physics = require("physics")
-physics.setDrawMode( "hybrid" )
+--physics.setDrawMode( "hybrid" )
+local musicPlayer = require("musicPlayer")
 --------------------------------
 --------------------------------
 
@@ -59,7 +60,8 @@ local function gameOverTimer()
     if not taskCDone then
         if secondsLeft == 0 then
             print( "Game Over!" )
-            countDownTimer.text = "Game Over!"
+            musicPlayer.musicStop()
+            composer.gotoScene( "scenes.endOfGameMenu")
         else
             secondsLeft = secondsLeft -1
         end

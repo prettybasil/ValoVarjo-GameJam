@@ -2,6 +2,7 @@ local composer = require("composer")
 local scene = composer.newScene()
 math.randomseed(os.time())
 
+local musicPlayer = require("musicPlayer")
 --------------------------------
 --------------------------------
 
@@ -53,11 +54,13 @@ local function gameOverTimer()
     if not taskADone then
         if secondsLeft == 0 then
             print( "Game Over!" )
+            musicPlayer.musicStop()
+            composer.gotoScene( "scenes.endOfGameMenu")
         else
             secondsLeft = secondsLeft -1
         end
     else
-        secondsLeft = 60
+        secondsLeft = 10
     end
 end
 
@@ -69,7 +72,7 @@ local function taskAReset()
     taskADone = false
     darkness.alpha = 0.9
     taskAButton.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 61, "gameOverA" )
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverA" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -82,7 +85,7 @@ local function simpleTaskA()
 
         timer.cancel( "gameOverA" )
         countDownTimer.alpha = 0
-        secondsLeft = 60
+        secondsLeft = 10
         timer.performWithDelay( 5000, taskAReset )
     end
 end
@@ -182,5 +185,6 @@ Runtime:addEventListener("mouse", mouseEvent)
 
 --------------------------------
 --------------------------------
+musicPlayer.musicStart()
 
 return scene
