@@ -78,7 +78,7 @@ local function taskCReset()
     backgroundDark.alpha = 1
     matchstick.alpha = 1
     matchFlame.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOver" )
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverC" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -91,7 +91,7 @@ local function simpleTaskC()
         matchFlame.alpha = 0
 
         taskCDone = true
-        timer.cancel( "gameOver" )
+        timer.cancel( "gameOverC" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskCReset )
