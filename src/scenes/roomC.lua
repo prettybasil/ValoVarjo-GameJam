@@ -62,6 +62,7 @@ local function gameOverTimer()
     if not taskCDone then
         if secondsLeft == 0 then
             print( "Game Over!" )
+            timer.cancelAll()
             musicPlayer.musicStop()
             monsterManager.gameOver(3)
             composer.gotoScene( "scenes.endOfGameMenu")

@@ -88,7 +88,7 @@ local function taskBReset()
     redBottle.alpha = 1
     yellowBottle.alpha = 1
     backgroundCDark.alpha = 1
-    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverA" )
+    timer.performWithDelay( 1000, gameOverTimer, 11, "gameOverB" )
 end
 
 -- taskin suorittamista kuvaava esimerkkifunktio
@@ -99,7 +99,7 @@ local function simpleTaskB()
         backgroundCDark.alpha = 0
         taskBDone = true
 
-       
+       timer.cancel( "gameOverB" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
@@ -113,6 +113,7 @@ local function simpleTaskB1()
         backgroundCDark.alpha = 0
         taskBDone = true
 
+        timer.cancel( "gameOverB" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
@@ -125,7 +126,7 @@ local function simpleTaskB2()
         backgroundCDark.alpha = 0
         taskBDone = true
 
-        
+        timer.cancel( "gameOverB" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
@@ -139,7 +140,7 @@ local function simpleTaskB3()
         backgroundCDark.alpha = 0
         taskBDone = true
 
-        
+        timer.cancel( "gameOverB" )
         countDownTimer.alpha = 0
         secondsLeft = 10
         timer.performWithDelay( 5000, taskBReset )
