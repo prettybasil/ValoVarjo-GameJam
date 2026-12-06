@@ -19,6 +19,7 @@ local countDownTimer
 local backgroundDark
 local matchstick
 local matchFlame
+local candle
 
 local taskCDone = false
 local secondsLeft = 10
@@ -78,7 +79,7 @@ end
 local function taskCReset()
     --print( "reset" )
     taskCDone = false
-    taskCButton.alpha = 1
+    candle.alpha = 1
     backgroundDark.alpha = 1
     matchstick.alpha = 1
     matchFlame.alpha = 1
@@ -89,7 +90,7 @@ end
 local function simpleTaskC()
     if not taskCDone then
         print( "task C done, YAY!" )
-        taskCButton.alpha = 0
+        candle.alpha = 0
         backgroundDark.alpha = 0
         matchstick.alpha = 0
         matchFlame.alpha = 0
@@ -141,6 +142,12 @@ function scene:create( event )
     sceneGroup:insert(rightDoor)
     rightDoor.alpha = 0.1
 
+    candle = display.newImage(
+        sceneGroup,
+        "assets/images/buttons/candle.png"
+    )
+    candle.anchorX = 0
+    candle.anchorY = 0
     --luo huoneen nimitekstin
     local roomName = display.newText({
         text = "Room C",
@@ -150,7 +157,8 @@ function scene:create( event )
     })
     sceneGroup:insert(roomName)
 
-    taskCButton = display.newCircle( sceneGroup, 480, 320, 100 )
+    taskCButton = display.newCircle( sceneGroup, 685, 220, 50 )
+    taskCButton.alpha = 0
 
     matchstick = display.newRect( sceneGroup, 480, 520, 16, 128 )
     matchstick.rotation = 45
@@ -178,7 +186,7 @@ function scene:show( event )
     physics.addBody( taskCButton, "static", {radius = 50, isSensor = true} )
     taskCButton.id = "taskCButton"
 
-    physics.addBody( matchFlame, "dynamic", {radius = 16} )
+    physics.addBody( matchFlame, "dynamic", {radius = 32} )
     matchFlame:addEventListener("collision", onCollision)
     matchFlame.id = "matchFlame"
 

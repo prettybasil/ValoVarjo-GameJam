@@ -132,7 +132,7 @@ function scene:create( event )
     })
     sceneGroup:insert(roomName)
 
-    taskAButton = display.newCircle( sceneGroup, 480, 320, 32 )
+    taskAButton = display.newImageRect( sceneGroup, "assets/images/buttons/lantern.jpg", 48, 72 )
     taskAButton:addEventListener( "touch", simpleTaskA )
 
     darkness = display.newRect(
