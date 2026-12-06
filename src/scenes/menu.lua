@@ -23,50 +23,30 @@ end
 function scene:create( event )
     local sceneGroup = self.view
 
-    local startButton = display.newRect( 480, 250, 200, 100 )
+    local menuBackground = display.newImageRect(
+        sceneGroup,
+        "assets/images/backgrounds/menuBackground.jpg",
+         display.actualContentWidth,
+         display.actualContentHeight
+    )
+    menuBackground.anchorX = 0
+    menuBackground.anchorY = 0
+
+    local startButton = display.newRect( 480, 360, 320, 80 )
     startButton:addEventListener( "touch", leftTouch )
     sceneGroup:insert(startButton)
+    startButton.alpha = 0.1
 
-    local quitButton = display.newRect( 480, 500, 200, 100 )
+    local quitButton = display.newRect( 480, 470, 220, 60 )
     quitButton:addEventListener( "touch", rightTouch )
     sceneGroup:insert(quitButton)
+    quitButton.alpha = 0.1
 
-    --luo huoneen nimitekstin
-    local Menutext = display.newText({
-        text = "Main Menu",
-        x = 480,
-        y = 60,
-        fontSize = 44
-    })
-    
-    sceneGroup:insert(Menutext)
-
-  local startGameText = display.newText({
-        text = "StartGame",
-        x = 480,
-        y = 250,
-        fontSize = 44
-    })
-    startGameText:setFillColor(0,0,0)
-    sceneGroup:insert(startGameText)
-
-
-    local quitGametext = display.newText({
-        text = "QuitGame",
-        x = 480,
-        y = 500,
-        fontSize = 44
-    })
-    quitGametext:setFillColor(0,0,0)
-    sceneGroup:insert(quitGametext)
-    
-end   
+end
 
 function scene:show( event )
     local sceneGroup = self.view
 
-    display.setDefault( "background", 0.0, 0, 0 )
-    
     print( "Menu" )
 end
 
