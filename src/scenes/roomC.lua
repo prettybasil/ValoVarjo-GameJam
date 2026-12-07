@@ -126,7 +126,7 @@ end
 function scene:create( event )
     local sceneGroup = self.view
 
-    local backgroundC = display.newImage( sceneGroup, "assets/images/backgrounds/pixelartHallway.gif" )
+    local backgroundC = display.newImage( sceneGroup, "assets/images/backgrounds/roomCLight.png" )
     backgroundC.anchorX = 0
     backgroundC.anchorY = 0
     backgroundDark = display.newImage( sceneGroup, "assets/images/backgrounds/roomCDark.png")
