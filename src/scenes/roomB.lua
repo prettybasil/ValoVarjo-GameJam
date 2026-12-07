@@ -191,12 +191,12 @@ function scene:create( event )
   sceneGroup:insert(greenbottle)
   greenbottle:addEventListener( "touch", simpleTaskB1 )
 
-  redBottle = display.newImageRect("assets/images/bottles/red_bottle.PNG",100,100)
+  redBottle = display.newImageRect("assets/images/bottles/red_bottle.png",100,100)
   redBottle.x, redBottle.y = 720, 320
   sceneGroup:insert(redBottle)
   redBottle:addEventListener( "touch", simpleTaskB2 )
 
-   yellowBottle = display.newImageRect("assets/images/bottles/yellow_bottle.PNG",100,100)
+   yellowBottle = display.newImageRect("assets/images/bottles/yellow_bottle.png",100,100)
    yellowBottle.x,yellowBottle.y = 580, 320
    sceneGroup:insert(yellowBottle)
    yellowBottle:addEventListener( "touch", simpleTaskB3 )
